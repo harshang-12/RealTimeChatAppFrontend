@@ -1,5 +1,4 @@
 // src/Context/UserContext.js
-import axios from "axios";
 import React, { createContext, useState, useContext, useEffect } from "react";
 
 // Create the context
@@ -10,20 +9,47 @@ export const useUser = () => {
   return useContext(UserContext);
 };
 
+const TOKEN_STORAGE_KEY = "chatapp_token";
+
 // UserProvider component
 export const UserProvider = ({ children }) => {
-  const apiUrl = import.meta.env.VITE_API_URL;
+  const [user, setUser] = useState(null);
+  const [token, setTokenState] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [ischatsection, setIschatsection] = useState(false);
 
-  const [user, setUser] = useState(null); // State to store user data
-  const [token, setToken] = useState(null);
+  useEffect(() => {
+    try {
+      const storedToken = window.localStorage.getItem(TOKEN_STORAGE_KEY);
+      if (storedToken) {
+        setTokenState(storedToken);
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
-  const [ ischatsection, setIschatsection ] = useState(false); // State to store user data
-
-
-  
+  const setToken = (nextToken) => {
+    setTokenState(nextToken);
+    if (nextToken) {
+      window.localStorage.setItem(TOKEN_STORAGE_KEY, nextToken);
+      return;
+    }
+    window.localStorage.removeItem(TOKEN_STORAGE_KEY);
+  };
 
   return (
-    <UserContext.Provider value={{ user, setUser, setToken, token , setIschatsection , ischatsection}}>
+    <UserContext.Provider
+      value={{
+        user,
+        setUser,
+        setToken,
+        token,
+        loading,
+        setIschatsection,
+        ischatsection,
+      }}
+    >
       {children}
     </UserContext.Provider>
   );

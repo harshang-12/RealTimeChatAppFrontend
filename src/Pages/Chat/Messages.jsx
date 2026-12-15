@@ -38,9 +38,9 @@ const Messages = ({ selectedFriend }) => {
   const fileInputRef = useRef(null);
 
   const bgSent = useColorModeValue("blue.500", "blue.400");
-  const bgReceived = useColorModeValue("gray.200", "gray.700");
+  const bgReceived = useColorModeValue("brand.100", "brand.700");
   const textSent = useColorModeValue("white", "gray.100");
-  const textReceived = useColorModeValue("black", "gray.100");
+  const textReceived = useColorModeValue("brand.800", "gray.100");
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -100,25 +100,32 @@ const Messages = ({ selectedFriend }) => {
     setIsLoadingMore(true);
     loadingRef.current = true;
 
-    const previousHeight = chatScrollRef.current.scrollHeight;
+    const previousHeight = chatScrollRef.current?.scrollHeight ?? 0;
 
-    const nextPage = page + 1;
-    const res = await axios.get(
-      `${apiUrl}/chats/${selectedFriend._id}?page=${nextPage}&limit=20`,
-      { headers: { Authorization: `Bearer ${token}` } }
-    );
+    try {
+      const nextPage = page + 1;
+      const res = await axios.get(
+        `${apiUrl}/chats/${selectedFriend._id}?page=${nextPage}&limit=20`,
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
 
-    const newMessages = res.data.messages;
-    if (newMessages.length < 20) setHasMore(false);
+      const newMessages = res.data.messages;
+      if (newMessages.length < 20) setHasMore(false);
 
-    setMessages((prev) => [...newMessages, ...prev]);
-    setPage(nextPage);
+      setMessages((prev) => [...newMessages, ...prev]);
+      setPage(nextPage);
 
-    setTimeout(() => {
-      chatScrollRef.current.scrollTop = chatScrollRef.current.scrollHeight - previousHeight;
+      setTimeout(() => {
+      if (chatScrollRef.current) {
+        chatScrollRef.current.scrollTop = chatScrollRef.current.scrollHeight - previousHeight;
+      }
+      }, 80);
+    } catch (err) {
+      console.error("Failed to load older messages", err);
+    } finally {
       loadingRef.current = false;
       setIsLoadingMore(false);
-    }, 80);
+    }
   };
 
 
@@ -181,7 +188,7 @@ const Messages = ({ selectedFriend }) => {
         overflowY="auto"
         spacing={3}
         p={2}
-        bg="gray.50"
+        bg="brand.50"
       >
         {isLoadingMore && (
           <Flex w="full" justify="center" p={1}>
@@ -225,7 +232,7 @@ const Messages = ({ selectedFriend }) => {
         <div ref={chatEndRef} />
       </VStack>
 
-      <HStack p={2} bg="white" borderTop="1px solid" borderColor="gray.200">
+      <HStack p={2} bg="white" borderTop="1px solid" borderColor="brand.100">
         <IconButton icon={<AttachmentIcon />} aria-label="Attach" onClick={() => fileInputRef.current.click()} colorScheme="blue" w="50px" />
         <Input ref={fileInputRef} type="file" display="none" accept="image/*,video/*,application/pdf" onChange={handleFileSelect} />
         <Input placeholder="Type a message..." value={newMessage} onChange={(e) => { setNewMessage(e.target.value); handleTyping(); }} onKeyDown={(e) => e.key === "Enter" && sendMessage()} />

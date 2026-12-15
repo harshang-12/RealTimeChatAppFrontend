@@ -28,8 +28,8 @@ function Chat() {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
 
-  const bgSidebar = useColorModeValue("white", "gray.800");
-  const bgChat = useColorModeValue("gray.100", "gray.900");
+  const bgSidebar = useColorModeValue("white", "brand.800");
+  const bgChat = useColorModeValue("brand.50", "brand.900");
 
   /** Fetch friends */
   const fetchFriends = useCallback(async () => {
@@ -82,7 +82,7 @@ function Chat() {
         bg={bgSidebar}
         p={4}
         borderRight={{ md: "1px solid" }}
-        borderColor="gray.200"
+        borderColor="brand.100"
         overflowY="auto"
         display={{ base: selectedFriend ? "none" : "block", lg: "block" }}
       >
@@ -92,14 +92,14 @@ function Chat() {
 
         <InputGroup mb={3}>
           <InputLeftElement pointerEvents="none">
-            <SearchIcon color="gray.400" />
+            <SearchIcon color="brand.400" />
           </InputLeftElement>
           <Input
             placeholder="Search friend..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             borderRadius="lg"
-            bg="gray.50"
+            bg="brand.50"
             _focus={{ borderColor: "blue.400", bg: "white" }}
           />
         </InputGroup>
@@ -132,7 +132,7 @@ function Chat() {
             ))}
           </VStack>
         ) : (
-          <Text color="gray.500" textAlign="center" mt={5}>
+          <Text color="brand.500" textAlign="center" mt={5}>
             No friends available
           </Text>
         )}
@@ -146,12 +146,12 @@ function Chat() {
         p={1}
         overflow="hidden"
         borderLeft={{ base: "none", lg: "1px solid" }}
-        borderColor="gray.200"
+        borderColor="brand.100"
         display={{ base: selectedFriend ? "flex" : "none", lg: "flex" }}
       >
         {!selectedFriend ? (
           <Flex flex="1" align="center" justify="center">
-            <Text color="gray.500" fontSize="lg">
+            <Text color="brand.500" fontSize="lg">
               Select a friend to start chatting 💬
             </Text>
           </Flex>
@@ -163,7 +163,7 @@ function Chat() {
               justify="space-between"
               mb={3}
               borderBottom="1px solid"
-              borderColor="gray.200"
+              borderColor="brand.100"
               pb={2}
             >
               <HStack>

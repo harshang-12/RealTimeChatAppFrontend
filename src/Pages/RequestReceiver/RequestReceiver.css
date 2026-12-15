@@ -37,8 +37,8 @@
     gap: 10px;
   }
   
-  .acceptBtn {
-    background-color: #4caf50;
+.acceptBtn {
+    background-color: #035fe6;
     color: white;
     border: none;
     padding: 5px 10px;
@@ -46,8 +46,8 @@
     cursor: pointer;
   }
   
-  .declineBtn {
-    background-color: #f44336;
+.declineBtn {
+    background-color: #0049b4;
     color: white;
     border: none;
     padding: 5px 10px;

@@ -32,13 +32,21 @@ const theme = extendTheme({
   styles: {
     global: {
       body: {
-        bg: "gray.50",
-        color: "gray.800",
+        bg: "brand.50",
+        color: "brand.800",
       },
     },
   },
   components: {
+    Heading: {
+      baseStyle: {
+        color: "brand.700",
+      },
+    },
     Button: {
+      defaultProps: {
+        colorScheme: "brand",
+      },
       variants: {
         solid: (props) => ({
           bg: props.colorScheme === "brand" ? "brand.500" : undefined,
@@ -46,6 +54,21 @@ const theme = extendTheme({
             bg: props.colorScheme === "brand" ? "brand.600" : undefined,
           },
         }),
+      },
+    },
+    IconButton: {
+      defaultProps: {
+        colorScheme: "brand",
+      },
+    },
+    Input: {
+      defaultProps: {
+        focusBorderColor: "brand.400",
+      },
+    },
+    Select: {
+      defaultProps: {
+        focusBorderColor: "brand.400",
       },
     },
   },

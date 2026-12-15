@@ -19,7 +19,7 @@
 
 header {
   height: 60px; /* Height for the header */
-  background-color: #333; /* Adjust header background */
+  background-color: #035fe6; /* Blue header background */
   color: white; /* Adjust header text color */
   /* padding: 10px; */
 }
@@ -31,7 +31,7 @@ header {
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background-color: #f4f4f9;
+  background-color: #e3f2ff;
 }
 
 .auth-content {
@@ -46,7 +46,7 @@ header {
 /* Styling for form header */
 .auth-content h2 {
   text-align: center;
-  color: #4a90e2;
+  color: #035fe6;
   margin-bottom: 1.5rem;
 }
 
@@ -65,15 +65,15 @@ input[type="password"] {
 input[type="text"]:focus,
 input[type="email"]:focus,
 input[type="password"]:focus {
-  border-color: #4a90e2;
+  border-color: #035fe6;
   outline: none;
-  box-shadow: 0 0 4px rgba(74, 144, 226, 0.4);
+  box-shadow: 0 0 4px rgba(3, 95, 230, 0.4);
 }
 
 /* Button */
 button {
   width: 100%;
-  background-color: #4a90e2;
+  background-color: #035fe6;
   color: white;
   border: none;
   padding: 10px;
@@ -84,12 +84,12 @@ button {
 }
 
 button:hover {
-  background-color: #357abd;
+  background-color: #0049b4;
 }
 
 /* Error Message */
 .error {
-  color: red;
+  color: #035fe6;
   font-size: 14px;
   margin-top: -10px;
   margin-bottom: 1rem;

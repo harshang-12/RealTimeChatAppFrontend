@@ -23,8 +23,23 @@ function RequestReceiver() {
   const apiUrl = import.meta.env.VITE_API_URL;
   const toast = useToast();
 
-  const cardBg = useColorModeValue("white", "gray.800");
-  const borderCol = useColorModeValue("gray.200", "gray.700");
+  const cardBg = useColorModeValue("white", "brand.800");
+  const borderCol = useColorModeValue("brand.100", "brand.700");
+  const getRequestUser = (request) => {
+    // Supports both shapes:
+    // 1) Nested: { sender: { _id, username, email } }
+    // 2) Flat:   { _id, username, email, ... }
+    if (request?.sender) return request.sender;
+    if (request?.from) return request.from;
+    if (request?.user) return request.user;
+    if (request?.username || request?.email || request?.name) return request;
+    return null;
+  };
+
+  const getActionId = (request) => {
+    // API expects senderId; for flat payload fallback to available id fields.
+    return request?.senderId || request?.sender?._id || request?._id || null;
+  };
 
   const fetchRequests = async () => {
     try {
@@ -55,7 +70,7 @@ function RequestReceiver() {
           headers: { Authorization: `Bearer ${token}` },
         }
       );
-      setRequests((prev) => prev.filter((req) => req.sender._id !== senderId));
+      setRequests((prev) => prev.filter((req) => getActionId(req) !== senderId));
       toast({
         title: "Friend request accepted!",
         status: "success",
@@ -82,7 +97,7 @@ function RequestReceiver() {
           headers: { Authorization: `Bearer ${token}` },
         }
       );
-      setRequests((prev) => prev.filter((req) => req.sender._id !== senderId));
+      setRequests((prev) => prev.filter((req) => getActionId(req) !== senderId));
       toast({
         title: "Friend request declined",
         status: "info",
@@ -103,7 +118,7 @@ function RequestReceiver() {
   return (
     <Box
       p={{ base: 4, md: 6 }}
-      bg={useColorModeValue("gray.50", "gray.900")}
+      bg={useColorModeValue("brand.50", "brand.900")}
       minH="100vh"
     >
       <Heading size="lg" mb={6} color="blue.600" textAlign="center">
@@ -115,54 +130,62 @@ function RequestReceiver() {
           <Spinner size="xl" color="blue.500" />
         </Flex>
       ) : error ? (
-        <Text color="red.500" textAlign="center">
+        <Text color="brand.500" textAlign="center">
           {error}
         </Text>
       ) : requests.length === 0 ? (
-        <Text color="gray.500" textAlign="center">
+        <Text color="brand.500" textAlign="center">
           No friend requests received.
         </Text>
       ) : (
         <VStack spacing={4} align="stretch" maxW="600px" mx="auto">
-          {requests.map((request) => (
-            <Flex
-              key={request.sender._id}
-              p={4}
-              border="1px solid"
-              borderColor={borderCol}
-              borderRadius="lg"
-              bg={cardBg}
-              justify="space-between"
-              align="center"
-              boxShadow="sm"
-              _hover={{ boxShadow: "md" }}
-            >
-              <Box>
-                <Text fontWeight="bold">{request.sender.username}</Text>
-                <Text fontSize="sm" color="gray.500">
-                  {request.sender.email}
-                </Text>
-              </Box>
+          {requests.map((request, index) => {
+            const userInfo = getRequestUser(request);
+            const senderId = getActionId(request);
+            if (!userInfo || !senderId) return null;
 
-              <HStack spacing={3}>
-                <Button
-                  colorScheme="blue"
-                  size="sm"
-                  onClick={() => handleAccept(request.sender._id)}
-                >
-                  Accept
-                </Button>
-                <Button
-                  colorScheme="red"
-                  size="sm"
-                  variant="outline"
-                  onClick={() => handleDecline(request.sender._id)}
-                >
-                  Decline
-                </Button>
-              </HStack>
-            </Flex>
-          ))}
+            return (
+              <Flex
+                key={senderId || index}
+                p={4}
+                border="1px solid"
+                borderColor={borderCol}
+                borderRadius="lg"
+                bg={cardBg}
+                justify="space-between"
+                align="center"
+                boxShadow="sm"
+                _hover={{ boxShadow: "md" }}
+              >
+                <Box>
+                  <Text fontWeight="bold">
+                    {userInfo.username || userInfo.name || "Unknown User"}
+                  </Text>
+                  <Text fontSize="sm" color="gray.500">
+                    {userInfo.email || "No email"}
+                  </Text>
+                </Box>
+
+                <HStack spacing={3}>
+                  <Button
+                    colorScheme="blue"
+                    size="sm"
+                    onClick={() => handleAccept(senderId)}
+                  >
+                    Accept
+                  </Button>
+                  <Button
+                    colorScheme="blue"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => handleDecline(senderId)}
+                  >
+                    Decline
+                  </Button>
+                </HStack>
+              </Flex>
+            );
+          })}
         </VStack>
       )}
     </Box>

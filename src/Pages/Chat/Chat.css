@@ -11,8 +11,8 @@
 /* Sidebar */
 .chat-sidebar {
   width: 25%;
-  background-color: #c8e6c9; /* Light pastel green for sidebar background */
-  color: #2e7d32; /* Dark green for text */
+  background-color: #cfe2ff; /* Light pastel blue for sidebar background */
+  color: #003382; /* Dark blue for text */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -23,7 +23,7 @@
 .sidebar-heading {
   font-size: 24px;
   margin-bottom: 20px;
-  color: #388e3c; /* Slightly darker green for heading */
+  color: #0049b4; /* Slightly darker blue for heading */
 }
 
 .friend-list {
@@ -37,7 +37,7 @@
 .friend-list-item {
   padding: 10px 15px;
   margin: 5px 0;
-  background-color: #a5d6a7; /* Light pastel green */
+  background-color: #b3d4ff; /* Light pastel blue */
   border-radius: 5px;
 
   cursor: pointer;
@@ -45,13 +45,13 @@
 }
 
 .friend-list-item:hover {
-  background-color: #81c784; /* Slightly darker green */
+  background-color: #81b6ff; /* Slightly darker blue */
 }
 
 .friend-list-empty {
   text-align: center;
   font-size: 16px;
-  color: #2e7d32; /* Dark green for empty message */
+  color: #003382; /* Dark blue for empty message */
 }
 
 

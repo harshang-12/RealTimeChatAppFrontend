@@ -23,8 +23,8 @@ function RequestSender() {
   const apiUrl = import.meta.env.VITE_API_URL;
   const toast = useToast();
 
-  const cardBg = useColorModeValue("white", "gray.800");
-  const borderCol = useColorModeValue("gray.200", "gray.700");
+  const cardBg = useColorModeValue("white", "brand.800");
+  const borderCol = useColorModeValue("brand.100", "brand.700");
 
   useEffect(() => {
     const fetchUsers = async () => {
@@ -107,7 +107,7 @@ function RequestSender() {
   return (
     <Box
       p={{ base: 4, md: 6 }}
-      bg={useColorModeValue("gray.50", "gray.900")}
+      bg={useColorModeValue("brand.50", "brand.900")}
       minH="100vh"
     >
       <Heading size="lg" mb={6} color="blue.600" textAlign="center">
@@ -119,11 +119,11 @@ function RequestSender() {
           <Spinner size="xl" color="blue.500" />
         </Flex>
       ) : error ? (
-        <Text color="red.500" textAlign="center">
+        <Text color="brand.500" textAlign="center">
           {error}
         </Text>
       ) : users.length === 0 ? (
-        <Text color="gray.500" textAlign="center">
+        <Text color="brand.500" textAlign="center">
           No users available.
         </Text>
       ) : (
@@ -162,7 +162,7 @@ function RequestSender() {
                 )}
 
                 {user.status === "request_sent" && (
-                  <Button colorScheme="gray" size="sm" disabled>
+                  <Button colorScheme="blue" variant="outline" size="sm" disabled>
                     Pending
                   </Button>
                 )}

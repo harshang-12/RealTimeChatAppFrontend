@@ -9,6 +9,7 @@ import RequestSender from "../Pages/RequestSender/RequestSender";
 import RequestReceiver from "../Pages/RequestReceiver/RequestReceiver";
 import { useUser } from "./Context/UserContext";
 import axios from "axios";
+import Profile from "../Pages/Profile/profile";
 
 
 const apiUrl = import.meta.env.VITE_API_URL;
@@ -21,34 +22,46 @@ const AppLayout = () => {
   const { key } = useLocation();
   const navigate = useNavigate();
   const fetchUser = async () => {
+    if (!token) {
+      setUser(null);
+      navigate("/login", { replace: true });
+      return;
+    }
+
     try {
       const response = await axios.get(`${apiUrl}/user/me`, {
+        withCredentials: true,
         headers: {
           Authorization: `Bearer ${token}`,
         },
+      });
 
-      }, { withCredentials: true });
+      console.log("user" , response.data);
+      
 
       setUser(response.data);
 
     } catch (err) {
       console.error(err);
       setToken(null);
-      navigate("/login");
+      setUser(null);
+      navigate("/login", { replace: true });
     }
   };
 
   useEffect(() => {
     fetchUser();
-  }, [token, key]);
+  }, [token, key, navigate]);
 
   return (
     <Flex
       direction="column"
       height="100vh"
-      bg="gray.50"
+      bg="brand.50"
       overflow="hidden"
     >
+      {isMobile && !ischatsection && <Sidebar position="top" />}
+
       {/* Main Content */}
       <Flex
         flex="1"
@@ -79,7 +92,7 @@ const AppLayout = () => {
             <Route path="chat" element={<Chat />} />
             <Route path="request-receiver" element={<RequestReceiver />} />
             <Route path="request-sender" element={<RequestSender />} />
-            <Route path="user-profile" element={<RequestSender />} />
+            <Route path="user-profile" element={<Profile />} />
           </Routes>
         </Box>
       </Flex>
