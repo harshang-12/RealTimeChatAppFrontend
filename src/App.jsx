@@ -1,67 +1,51 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import Register from './Components/Register';
-import Login from './Components/Login';
-import AppLayout from './Components/AppLayout';
-import AuthLayout from './Components/AuthLayout';
-import { useUser } from './Components/Context/UserContext';
-import { Box, Spinner, Center } from '@chakra-ui/react';
+import { BrowserRouter as Router, Navigate, Route, Routes } from "react-router-dom";
+import { Toaster } from "sonner";
+import { useAuth } from "@/hooks/useAuth";
+import { LoadingScreen } from "@/components/common/LoadingScreen";
+import { AppLayout } from "@/layouts/AppLayout";
+import { LoginPage } from "@/features/auth/LoginPage";
+import { RegisterPage } from "@/features/auth/RegisterPage";
 
-const App = () => {
-  const { token, loading } = useUser();
+export default function App() {
+  const { token, loading, theme } = useAuth();
 
-  // Optional: Show a loading spinner if your context or auth check is still initializing
   if (loading) {
-    return (
-      <Center minH="100vh">
-        <Spinner size="xl" color="brand.500" />
-      </Center>
-    );
+    return <LoadingScreen />;
   }
 
   return (
-    <Router>
-      <Box minH="100vh" bg="brand.50">
+    <>
+      <Router>
         <Routes>
-          {/* Default route */}
-          <Route path="/" element={<Navigate to={token ? "/app/chat" : "/login"} replace />} />
-
-          {/* Authentication Routes (with AuthLayout wrapper) */}
           <Route
-            path="/register"
-            element={
-              token ? (
-                <Navigate to="/app/chat" replace />
-              ) : (
-                <AuthLayout>
-                  <Register />
-                </AuthLayout>
-              )
-            }
+            path="/"
+            element={<Navigate to={token ? "/app/chat" : "/login"} replace />}
           />
-
           <Route
             path="/login"
-            element={
-              token ? (
-                <Navigate to="/app/chat" replace />
-              ) : (
-                <AuthLayout>
-                  <Login />
-                </AuthLayout>
-              )
-            }
+            element={token ? <Navigate to="/app/chat" replace /> : <LoginPage />}
           />
-
-          {/* Protected App Routes */}
+          <Route
+            path="/register"
+            element={token ? <Navigate to="/app/chat" replace /> : <RegisterPage />}
+          />
           <Route
             path="/app/*"
             element={token ? <AppLayout /> : <Navigate to="/login" replace />}
           />
+          <Route
+            path="*"
+            element={<Navigate to={token ? "/app/chat" : "/login"} replace />}
+          />
         </Routes>
-      </Box>
-    </Router>
-  );
-};
+      </Router>
 
-export default App;
+      <Toaster
+        position="top-right"
+        theme={theme}
+        richColors
+        closeButton
+      />
+    </>
+  );
+}
