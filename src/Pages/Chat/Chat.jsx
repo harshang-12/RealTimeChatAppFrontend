@@ -187,8 +187,8 @@ function Chat() {
             </Flex>
 
             {/* Messages */}
-            <Box flex="1" overflowY="auto">
-              <Messages selectedFriend={selectedFriend} />
+            <Box flex="1" overflow="hidden" minH={0}>
+              <Messages selectedFriend={selectedFriend} friends={friends} />
             </Box>
           </>
         )}
